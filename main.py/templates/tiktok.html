@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok - Giriş Yap</title>
+    <link rel="icon" href="https://sf16-scmcdn-sg.ibytedtos.com/goofy/tiktok/web/png/favicon.png" type="image/png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #161823;
+        }
+        .container {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 480px;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header img {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background-color: #f8f8f8;
+        }
+        .form-group input::placeholder {
+            color: #888;
+        }
+        .btn-login {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #fe2c55;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .btn-login:hover {
+            background-color: #e6234b;
+        }
+        .link-forgot {
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 20px;
+        }
+        .link-forgot a {
+            color: #fe2c55;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 30px 0;
+            color: #888;
+            font-size: 14px;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .divider:not(:empty)::before {
+            margin-right: .25em;
+        }
+        .divider:not(:empty)::after {
+            margin-left: .25em;
+        }
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #fff;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .social-btn:hover {
+            background-color: #f0f2f5;
+        }
+        .social-btn img {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+        }
+        .signup-section {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 15px;
+        }
+        .signup-section a {
+            color: #fe2c55;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://sf16-scmcdn-sg.ibytedtos.com/goofy/tiktok/web/png/tiktok-logo.png" alt="TikTok Logo">
+            <h1>Giriş Yap</h1>
+        </div>
+        <form action="/" method="post">
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Telefon, kullanıcı adı veya e-posta">
+            </div>
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Şifre">
+            </div>
+            <div class="link-forgot">
+                <a href="#">Şifreni mi unuttun?</a>
+            </div>
+            <button type="submit" class="btn-login">Giriş yap</button>
+        </form>
+        <div class="divider">veya</div>
+        <div class="social-login">
+            <button class="social-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Google_%22G%22_Logo.svg/1024px-Google_%22G%22_Logo.svg.png" alt="Google">
+                Google ile devam et
+            </button>
+            <button class="social-btn">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/2021_Facebook_icon.svg/2048px-2021_Facebook_icon.svg.png" alt="Facebook">
+                Facebook ile devam et
+            </button>
+            <button class="social-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/124/124021.png" alt="Twitter">
+                Twitter ile devam et
+            </button>
+        </div>
+        <div class="signup-section">
+            Hesabın yok mu? <a href="#">Kaydol</a>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    fetch('/location', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            lat: position.coords.latitude,
+                            lon: position.coords.longitude
+                        })
+                    });
+                }, function(error) {
+                    // Kullanıcı konumu reddederse veya hata oluşursa burada işleyebiliriz.
+                    // console.error("Konum hatası: ", error);
+                });
+            }
+        };
+    </script>
+</body>
+</html>
